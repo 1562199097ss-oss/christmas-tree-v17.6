@@ -186,7 +186,7 @@
   /* ============ 文字粒子 ============ */
   var tx = [], ty = [], tl = [], tb = [];
   var textOriginX = 0, textOriginY = 0;
-  var NAME = (new URLSearchParams(location.search).get('name')) || 'LW'; window.__DBG__ = location.search.indexOf('dbg=1') >= 0;
+  var NAME = (new URLSearchParams(location.search).get('name')) || ''; window.__DBG__ = location.search.indexOf('dbg=1') >= 0;
 
   function buildText() {
     tx = []; ty = []; tl = []; tb = [];
@@ -213,10 +213,12 @@
     g.font = 'italic 700 ' + fs + 'px ' + FONT;
     g.fillText('Merry Christmas', 2, fs * 1.0);
     g.strokeText('Merry Christmas', 2, fs * 1.0);
-    g.font = 'italic 700 ' + fs2 + 'px ' + FONT;
-    g.lineWidth = Math.max(1, fs2 * 0.03);
-    g.fillText(NAME, 6, fs * 1.22 + fs2);
-    g.strokeText(NAME, 6, fs * 1.22 + fs2);
+    if (NAME) {
+      g.font = 'italic 700 ' + fs2 + 'px ' + FONT;
+      g.lineWidth = Math.max(1, fs2 * 0.03);
+      g.fillText(NAME, 6, fs * 1.22 + fs2);
+      g.strokeText(NAME, 6, fs * 1.22 + fs2);
+    }
 
     var id = g.getImageData(0, 0, ow, oh).data;
     var step = Math.max(2, Math.round(fs / 40));
